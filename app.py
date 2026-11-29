@@ -54,6 +54,19 @@ def delete_log(id):
   db.session.delete(log)
   db.session.commit()
   return redirect(url_for('index'))
+  
+@app.route('/edit/<int:log_id>', methods=['GET', 'POST'])
+def edit_log(log_id):
+    log = StudyLog.query.get_or_404(log_id)
+
+    if request.method == 'POST':
+        log.subject = request.form['subject']
+        log.duration = float(request.form['duration'])
+        log.date = request.form.get('date') or log.date
+        db.session.commit()
+        return redirect(url_for('index'))
+
+    return render_template('edit.html', log=log)
 
 
 if __name__ == '__main__':
