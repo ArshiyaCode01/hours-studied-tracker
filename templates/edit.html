@@ -1,1 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Study Log</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Edit Study Session</h1>
+    <form method="POST">
+        <label for="subject">Subject:</label>
+        <input type="text" id="subject" name="subject" value="{{ log.subject }}" required>
 
+        <label for="duration">Duration (hours):</label>
+        <input type="number" step="0.1" id="duration" name="duration" value="{{ log.duration }}" required>
+
+        <label for="date">Date:</label>
+        <input type="date" id="date" name="date" value="{{ log.date }}">
+
+        <button type="submit">Save Changes</button>
+        <a href="{{ url_for('index') }}">Cancel</a>
+    </form>
+</body>
+</html>
