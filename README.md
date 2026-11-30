@@ -23,7 +23,7 @@ Hours Studied Tracker uses a client-server web architecture powered by a Python 
 Follow these steps to run the application locally:
 
 1. **Clone the repository and enter the directory:**
-     git clone [https://github.com/ArshiyaCode01/hours-studied-tracker.git](https://github.com/ArshiyaCode01/hours-studied          tracker.git)
+     git clone https://github.com/ArshiyaCode01/hours-studied-tracker
      cd hours-studied-tracker
 2. **Create and activate a Python virtual environment:**
     python -m venv venv
