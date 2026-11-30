@@ -3,21 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <title>Edit Study Log</title>
+    <!-- Link to the custom stylesheet for styling the edit form -->
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <h1>Edit Study Session</h1>
+
+    <!-- Form pre-filled with the selected study session's current values for editing -->
     <form method="POST">
+        <!-- Input field for updating the subject name -->
         <label for="subject">Subject:</label>
         <input type="text" id="subject" name="subject" value="{{ log.subject }}" required>
 
+        <!-- Input field for updating the study duration in hours -->
         <label for="duration">Duration (hours):</label>
         <input type="number" step="0.1" id="duration" name="duration" value="{{ log.duration }}" required>
 
+        <!-- Input field for updating the date of the study session -->
         <label for="date">Date:</label>
         <input type="date" id="date" name="date" value="{{ log.date }}">
 
+        <!-- Submits the updated study session details to the server -->
         <button type="submit">Save Changes</button>
+
+        <!-- Discards changes and navigates back to the main dashboard -->
         <a href="{{ url_for('index') }}">Cancel</a>
     </form>
 </body>
